@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بديل الطعام | حاسبة البدائل الغذائية</title>
+    <meta name="description"
+        content="حاسبة بدائل الطعام - اكتشف البدائل الغذائية المتاحة لك بنفس السعرات الحرارية مع تفاصيل القيم الغذائية">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="header-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" stroke="url(#headerGrad)" stroke-width="2.5" fill="none" />
+                    <path d="M16 28 C16 20, 24 14, 32 20 C32 26, 24 32, 16 28Z" fill="url(#headerGrad)" opacity="0.8" />
+                    <path d="M20 18 Q24 10, 28 18" stroke="url(#headerGrad)" stroke-width="2" fill="none"
+                        stroke-linecap="round" />
+                    <defs>
+                        <linearGradient id="headerGrad" x1="0" y1="0" x2="48" y2="48">
+                            <stop offset="0%" stop-color="#6ee7b7" />
+                            <stop offset="100%" stop-color="#3b82f6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>حاسبة بدائل الطعام</h1>
+            <p class="header-subtitle">اكتشف البدائل الغذائية بنفس السعرات الحرارية</p>
+        </header>
+        <!-- Category Tabs -->
+        <section class="categories-section" id="categories">
+            <h2 class="section-label">اختر الفئة</h2>
+            <div class="category-tabs">
+                <button class="category-btn active" data-type="protein" id="btn-protein">
+                    <span class="cat-icon">🍗</span>
+                    <span class="cat-label">بروتين</span>
+                </button>
+                <button class="category-btn" data-type="Legumes" id="btn-legumes">
+                    <span class="cat-icon">🫘</span>
+                    <span class="cat-label">بقوليات</span>
+                </button>
+                <button class="category-btn" data-type="carbohydrates" id="btn-carbs">
+                    <span class="cat-icon">🍞</span>
+                    <span class="cat-label">كربوهيدرات</span>
+                </button>
+                <button class="category-btn" data-type="fats" id="btn-fats">
+                    <span class="cat-icon">🥑</span>
+                    <span class="cat-label">دهون</span>
+                </button>
+                <button class="category-btn" data-type="vegetables" id="btn-vegs">
+                    <span class="cat-icon">🥦</span>
+                    <span class="cat-label">خضروات</span>
+                </button>
+                <button class="category-btn" data-type="fruits" id="btn-fruits">
+                    <span class="cat-icon">🍎</span>
+                    <span class="cat-label">فواكه</span>
+                </button>
+                <button class="category-btn" data-type="milks" id="btn-milks">
+                    <span class="cat-icon">🥛</span>
+                    <span class="cat-label">ألبان</span>
+                </button>
+                <button class="category-btn" data-type="ramadan_sweets" id="btn-sweets">
+                    <span class="cat-icon">🍮</span>
+                    <span class="cat-label">حلويات رمضان</span>
+                </button>
+                <button class="category-btn" data-type="ramadan_drinks" id="btn-drinks">
+                    <span class="cat-icon">🧃</span>
+                    <span class="cat-label">مشروبات رمضان</span>
+                </button>
+            </div>
+        </section>
+        <main>
+
+            <div class="right-side">
+                <!-- Calculator Card -->
+                <section class="calculator-card" id="calculator">
+                    <div class="card-inner">
+                        <!-- Original Food -->
+                        <div class="input-group">
+                            <label for="food-type" class="input-label">
+                                <span class="label-icon">📌</span>
+                                الطعام الأصلي
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="food-type" class="styled-select"></select>
+                                <span class="select-arrow">
+                                    <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
+                                        <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="input-group">
+                            <label for="amount" class="input-label">
+                                <span class="label-icon">⚖️</span>
+                                الكمية (جرام)
+                            </label>
+                            <input type="number" id="amount" class="styled-input" placeholder="أدخل الكمية بالجرام"
+                                min="1">
+                        </div>
+
+                        <!-- Swap Arrow -->
+                        <div class="swap-indicator">
+                            <div class="swap-line"></div>
+                            <div class="swap-icon" id="swap-btn" title="تبديل">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M7 16L3 12L7 8" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M17 8L21 12L17 16" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="swap-line"></div>
+                        </div>
+
+                        <!-- Alternative Food -->
+                        <div class="input-group">
+                            <label for="alternative-food" class="input-label">
+                                <span class="label-icon">🔄</span>
+                                الطعام البديل
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="alternative-food" class="styled-select"></select>
+                                <span class="select-arrow">
+                                    <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
+                                        <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Calculate Button -->
+                        <button id="calculate-btn" class="calculate-btn">
+                            <span class="btn-text">احسب البديل</span>
+                            <span class="btn-icon">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="result">
+                <h2 class="section-label">النتيجة</h2>
+                <div class="results-grid">
+                    <!-- Original Food Result -->
+                    <div class="result-card original-card" id="original-food-card">
+                        <span class="result-badge original-badge">الأصلي</span>
+                        <div class="result-card-info">
+                            <h3 class="result-food-name" id="original-name"></h3>
+                            <div class="result-calories">
+                                <span class="cal-number" id="original-calories">0</span>
+                                <span class="cal-unit">سعرة حرارية</span>
+                            </div>
+                        </div>
+                        <!-- <p class="result-amount" id="original-amount"></p> -->
+                        <div class="result-amount-wrapper">
+                            <span class="result-amount" id="original-amount"></span>
+                            <span class="result-amount-g">جرام</span>
+                        </div>
+                        <div class="macros-grid">
+                            <div class="macro-item protein-macro">
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="original-protein-bar"></div>
+                                </div>
+                                <span class="macro-value" id="original-protein">0</span>
+                                <span class="macro-label">بروتين</span>
+                            </div>
+                            <div class="macro-item carbs-macro">
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="original-carbs-bar"></div>
+                                </div>
+                                <span class="macro-value" id="original-carbs">0</span>
+                                <span class="macro-label">كربوهيدرات</span>
+                            </div>
+                            <div class="macro-item fats-macro">
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="original-fats-bar"></div>
+                                </div>
+                                <span class="macro-value" id="original-fats">0</span>
+                                <span class="macro-label">دهون</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VS Divider -->
+                    <div class="vs-divider">
+                        <div class="vs-circle">VS</div>
+                    </div>
+
+                    <!-- Alternative Food Result -->
+                    <div class="result-card alternative-card" id="alternative-food-card">
+                        <span class="result-badge alt-badge">البديل</span>
+                        <div class="result-card-info">
+                            <h3 class="result-food-name" id="alt-name"></h3>
+                            <div class="result-calories">
+                                <span class="cal-number" id="alt-calories">0</span>
+                                <span class="cal-unit">سعرة حرارية</span>
+                            </div>
+                        </div>
+                        <div class="result-amount-wrapper">
+                            <span class="result-amount" id="alt-amount"></span>
+                            <span class="result-amount-g" id="alt-amount-g">جرام</span>
+                        </div>
+                        <div class="macros-grid">
+                            <div class="macro-item protein-macro">
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="alt-protein-bar"></div>
+                                </div>
+                                <span class="macro-value" id="alt-protein">0</span>
+                                <span class="macro-label">بروتين</span>
+                            </div>
+                            <div class="macro-item carbs-macro">
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="alt-carbs-bar"></div>
+                                </div>
+                                <span class="macro-value" id="alt-carbs">0</span>
+                                <span class="macro-label">كربوهيدرات</span>
+                            </div>
+                            <div class="macro-item fats-macro">
+                                <div class="macro-bar">
+                                    <div class="macro-fill" id="alt-fats-bar"></div>
+                                </div>
+                                <span class="macro-value" id="alt-fats">0</span>
+                                <span class="macro-label">دهون</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Macro Comparison -->
+                <div class="comparison-summary" id="comparison-summary">
+                    <h3 class="comparison-title">مقارنة القيم الغذائية</h3>
+                    <div class="comparison-bars">
+                        <div class="comp-row">
+                            <span class="comp-label">بروتين</span>
+                            <div class="comp-bar-track">
+                                <div class="comp-bar-fill comp-original" id="comp-protein-orig"></div>
+                                <div class="comp-bar-fill comp-alt" id="comp-protein-alt"></div>
+                            </div>
+                            <div class="comp-values">
+                                <span class="comp-val-orig" id="comp-val-protein-orig">0ج</span>
+                                <span class="comp-vs">|</span>
+                                <span class="comp-val-alt" id="comp-val-protein-alt">0ج</span>
+                            </div>
+                        </div>
+                        <div class="comp-row">
+                            <span class="comp-label">كربوهيدرات</span>
+                            <div class="comp-bar-track">
+                                <div class="comp-bar-fill comp-original" id="comp-carbs-orig"></div>
+                                <div class="comp-bar-fill comp-alt" id="comp-carbs-alt"></div>
+                            </div>
+                            <div class="comp-values">
+                                <span class="comp-val-orig" id="comp-val-carbs-orig">0ج</span>
+                                <span class="comp-vs">|</span>
+                                <span class="comp-val-alt" id="comp-val-carbs-alt">0ج</span>
+                            </div>
+                        </div>
+                        <div class="comp-row">
+                            <span class="comp-label">دهون</span>
+                            <div class="comp-bar-track">
+                                <div class="comp-bar-fill comp-original" id="comp-fats-orig"></div>
+                                <div class="comp-bar-fill comp-alt" id="comp-fats-alt"></div>
+                            </div>
+                            <div class="comp-values">
+                                <span class="comp-val-orig" id="comp-val-fats-orig">0ج</span>
+                                <span class="comp-vs">|</span>
+                                <span class="comp-val-alt" id="comp-val-fats-alt">0ج</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-legend">
+                        <span class="legend-item"><span class="legend-dot legend-orig"></span> الأصلي</span>
+                        <span class="legend-item"><span class="legend-dot legend-alt"></span> البديل</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        <!-- Footer -->
+        <footer class="footer">
+            <p>جميع القيم الغذائية لكل 100 جرام • بديل الطعام © 2026</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
